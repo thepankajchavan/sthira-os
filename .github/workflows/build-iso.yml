@@ -51,8 +51,14 @@ jobs:
           image-ref: localhost/sthira-live:latest
           iso-dest: ${{ github.workspace }}/output/sthira-os-0.1-alpha-x86_64.iso
 
-      - name: Checksum
-        run: cd output && sha256sum *.iso | tee SHA256SUMS
+      - name: Collect ISO and checksum
+        env:
+          ISO_PATH: ${{ steps.iso.outputs.iso-dest }}
+        run: |
+          mkdir -p output
+          mv -v "$ISO_PATH" output/sthira-os-0.1-alpha-x86_64.iso
+          cd output && sha256sum *.iso | tee SHA256SUMS
+          ls -lh
 
       - name: Upload ISO
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
