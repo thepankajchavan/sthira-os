@@ -1,0 +1,3 @@
+# Sthira OS installs on Btrfs (snapshots, compression), like Fedora Atomic.
+[install.filesystem.root]
+type = "btrfs"
