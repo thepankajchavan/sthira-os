@@ -1,0 +1,10 @@
+# Sthira OS live/installer image, used only to build the ISO.
+# Build with: sudo podman build --cap-add sys_admin --security-opt label=disable --squash \
+#               -t localhost/sthira-live:latest -f live/Containerfile live
+ARG BASE_IMAGE=ghcr.io/thepankajchavan/sthira-os:latest
+FROM ${BASE_IMAGE}
+ARG BASE_IMAGE
+ENV STHIRA_IMAGE=${BASE_IMAGE}
+COPY ./src /src
+RUN --mount=type=cache,target=/var/tmp/libdnf5,id=libdnf5 /src/build.sh
+RUN rm -rf /src

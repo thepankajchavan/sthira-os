@@ -1,0 +1,10 @@
+label: "Sthira-Live"
+grub2:
+  timeout: 10
+  entries:
+    - name: "Try or install Sthira OS"
+      linux: "/images/pxeboot/vmlinuz quiet rhgb root=live:CDLABEL=Sthira-Live enforcing=0 rd.live.image"
+      initrd: "/images/pxeboot/initrd.img"
+    - name: "Try or install Sthira OS (safe graphics)"
+      linux: "/images/pxeboot/vmlinuz quiet rhgb root=live:CDLABEL=Sthira-Live enforcing=0 rd.live.image nomodeset"
+      initrd: "/images/pxeboot/initrd.img"

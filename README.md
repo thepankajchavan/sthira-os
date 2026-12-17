@@ -26,10 +26,11 @@ Where things live:
 Containerfile                 the image definition (FROM base, then build.sh)
 build_files/build.sh          packages, branding, services
 system_files/                 files copied into the image as-is (/usr, /etc)
-disk_config/iso.toml          installer ISO settings (points at ghcr.io/thepankajchavan/sthira-os)
+disk_config/                  settings for local VM disk builds (just build-qcow2)
 disk_config/disk.toml         VM disk (qcow2/raw) settings
 .github/workflows/build.yml       builds + signs + pushes the OS image (daily and on every push)
-.github/workflows/build-disk.yml  builds the installer ISO and a VM disk (run it by hand)
+.github/workflows/build-iso.yml   builds the live/installer ISO with Titanoboa
+live/                         the live-session + installer layer used only for the ISO
 Justfile                      the same builds on your own Linux machine
 ```
 
@@ -56,8 +57,10 @@ Justfile                      the same builds on your own Linux machine
 4. **Build the OS image.** Pushing to `main` starts **Build container image**, which takes about 15 to 30
    minutes. The image appears under your GitHub profile → Packages as `sthira-os`. Make that package
    **public** so installers can pull it.
-5. **Build the ISO.** Open Actions → **Build disk images** → Run workflow (platform `amd64`). Download the
-   `anaconda-iso` artifact when it finishes.
+5. **Build the ISO.** Open Actions → **Build ISO** → Run workflow. When it finishes, download the
+   `sthira-os-0.1-alpha-iso` artifact (ISO + SHA256SUMS). The ISO boots into a live Sthira desktop with an
+   **Install to Hard Drive** icon. The OS image is embedded, so installing works **without internet**;
+   after that, updates come from `ghcr.io/thepankajchavan/sthira-os`.
 
 ## Build it on your own Linux machine
 
