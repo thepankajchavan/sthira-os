@@ -1,0 +1,8 @@
+{
+    "KPlugin": {
+        "Authors": [ { "Name": "Sthira OS" } ],
+        "Id": "Sthira",
+        "License": "CC-BY-SA-4.0",
+        "Name": "Sthira"
+    }
+}

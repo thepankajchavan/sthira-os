@@ -1,0 +1,15 @@
+[Unit]
+Description=Sthira OS: install the default apps (Switch Kit) on first boot
+Documentation=https://github.com/thepankajchavan/sthira-os
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=!/var/lib/sthira/default-apps-v1.done
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/sthira/install-default-apps
+Restart=on-failure
+RestartSec=120
+
+[Install]
+WantedBy=multi-user.target

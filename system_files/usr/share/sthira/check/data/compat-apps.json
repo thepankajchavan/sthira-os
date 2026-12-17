@@ -1,0 +1,534 @@
+{
+ "version": "2026.12.1",
+ "about": "Sthira OS app compatibility. Statuses: native, alternative, web, wine, untested, not_supported.",
+ "apps": [
+  {
+   "match": "^Google Chrome",
+   "name": "Google Chrome",
+   "status": "native",
+   "sthira": "Chrome for Linux"
+  },
+  {
+   "match": "^Mozilla Firefox",
+   "name": "Firefox",
+   "status": "native",
+   "sthira": "Firefox, preinstalled"
+  },
+  {
+   "match": "^Microsoft Edge$",
+   "name": "Microsoft Edge",
+   "status": "native",
+   "sthira": "Edge for Linux"
+  },
+  {
+   "match": "^Brave",
+   "name": "Brave",
+   "status": "native",
+   "sthira": "Brave for Linux"
+  },
+  {
+   "match": "^Opera",
+   "name": "Opera",
+   "status": "native",
+   "sthira": "Opera for Linux"
+  },
+  {
+   "match": "^Microsoft (Office|365)|^Microsoft Office",
+   "name": "Microsoft Office",
+   "status": "alternative",
+   "sthira": "LibreOffice or ONLYOFFICE (opens .docx/.xlsx/.pptx); Office on the web"
+  },
+  {
+   "match": "^Microsoft Outlook",
+   "name": "Outlook",
+   "status": "alternative",
+   "sthira": "Thunderbird or Outlook on the web"
+  },
+  {
+   "match": "^Microsoft Teams|^Teams",
+   "name": "Microsoft Teams",
+   "status": "web",
+   "sthira": "Teams on the web, installed as an app"
+  },
+  {
+   "match": "^Microsoft OneDrive",
+   "name": "OneDrive",
+   "status": "alternative",
+   "sthira": "OneDrive on the web, or a third-party sync client"
+  },
+  {
+   "match": "^Google Drive",
+   "name": "Google Drive for desktop",
+   "status": "alternative",
+   "sthira": "KDE online accounts or rclone sync"
+  },
+  {
+   "match": "^Dropbox",
+   "name": "Dropbox",
+   "status": "native",
+   "sthira": "Dropbox for Linux"
+  },
+  {
+   "match": "^WhatsApp",
+   "name": "WhatsApp",
+   "status": "web",
+   "sthira": "WhatsApp Web, installed as an app"
+  },
+  {
+   "match": "^Telegram",
+   "name": "Telegram",
+   "status": "native",
+   "sthira": "Telegram Desktop"
+  },
+  {
+   "match": "^Signal",
+   "name": "Signal",
+   "status": "native",
+   "sthira": "Signal Desktop"
+  },
+  {
+   "match": "^Zoom",
+   "name": "Zoom",
+   "status": "native",
+   "sthira": "Zoom for Linux"
+  },
+  {
+   "match": "^Slack",
+   "name": "Slack",
+   "status": "native",
+   "sthira": "Slack for Linux"
+  },
+  {
+   "match": "^Discord",
+   "name": "Discord",
+   "status": "native",
+   "sthira": "Discord for Linux"
+  },
+  {
+   "match": "^AnyDesk",
+   "name": "AnyDesk",
+   "status": "native",
+   "sthira": "AnyDesk for Linux"
+  },
+  {
+   "match": "^TeamViewer",
+   "name": "TeamViewer",
+   "status": "native",
+   "sthira": "TeamViewer for Linux"
+  },
+  {
+   "match": "^VLC",
+   "name": "VLC media player",
+   "status": "native",
+   "sthira": "VLC"
+  },
+  {
+   "match": "^Spotify",
+   "name": "Spotify",
+   "status": "native",
+   "sthira": "Spotify (Flatpak)"
+  },
+  {
+   "match": "^iTunes|^Apple Music",
+   "name": "iTunes / Apple Music",
+   "status": "web",
+   "sthira": "Apple Music on the web"
+  },
+  {
+   "match": "^Microsoft Visual Studio Code|^Visual Studio Code",
+   "name": "VS Code",
+   "status": "native",
+   "sthira": "VS Code for Linux"
+  },
+  {
+   "match": "^Microsoft Visual Studio (Community|Professional|Enterprise)",
+   "name": "Visual Studio",
+   "status": "not_supported",
+   "sthira": "Not available. Use VS Code or JetBrains Rider."
+  },
+  {
+   "match": "^JetBrains|IntelliJ|PyCharm|WebStorm|PhpStorm|Rider",
+   "name": "JetBrains IDEs",
+   "status": "native",
+   "sthira": "Same IDEs for Linux"
+  },
+  {
+   "match": "^Android Studio",
+   "name": "Android Studio",
+   "status": "native",
+   "sthira": "Android Studio for Linux"
+  },
+  {
+   "match": "^Git( version|$)|^Git for Windows",
+   "name": "Git",
+   "status": "native",
+   "sthira": "Built in"
+  },
+  {
+   "match": "^Python \\d",
+   "name": "Python",
+   "status": "native",
+   "sthira": "Built in"
+  },
+  {
+   "match": "^Node\\.js",
+   "name": "Node.js",
+   "status": "native",
+   "sthira": "Node.js for Linux"
+  },
+  {
+   "match": "^Docker Desktop",
+   "name": "Docker Desktop",
+   "status": "native",
+   "sthira": "Docker Engine or Podman (preinstalled)"
+  },
+  {
+   "match": "^Postman",
+   "name": "Postman",
+   "status": "native",
+   "sthira": "Postman for Linux"
+  },
+  {
+   "match": "^XAMPP",
+   "name": "XAMPP",
+   "status": "native",
+   "sthira": "XAMPP for Linux, or native Apache/PHP/MariaDB"
+  },
+  {
+   "match": "^MySQL Workbench",
+   "name": "MySQL Workbench",
+   "status": "native",
+   "sthira": "MySQL Workbench for Linux"
+  },
+  {
+   "match": "^DBeaver",
+   "name": "DBeaver",
+   "status": "native",
+   "sthira": "DBeaver"
+  },
+  {
+   "match": "^Microsoft SQL Server Management Studio|^SQL Server Management Studio",
+   "name": "SSMS",
+   "status": "alternative",
+   "sthira": "DBeaver; SQL Server itself runs on Linux"
+  },
+  {
+   "match": "^PuTTY",
+   "name": "PuTTY",
+   "status": "native",
+   "sthira": "Built-in terminal SSH, or PuTTY"
+  },
+  {
+   "match": "^WinSCP",
+   "name": "WinSCP",
+   "status": "alternative",
+   "sthira": "FileZilla or the file manager (SFTP)"
+  },
+  {
+   "match": "^FileZilla",
+   "name": "FileZilla",
+   "status": "native",
+   "sthira": "FileZilla"
+  },
+  {
+   "match": "^Notepad\\+\\+",
+   "name": "Notepad++",
+   "status": "alternative",
+   "sthira": "Kate (preinstalled), or Notepad++ via Wine"
+  },
+  {
+   "match": "^7-Zip",
+   "name": "7-Zip",
+   "status": "native",
+   "sthira": "7-Zip for Linux; archives open in the file manager"
+  },
+  {
+   "match": "^WinRAR",
+   "name": "WinRAR",
+   "status": "alternative",
+   "sthira": "Ark (preinstalled) opens .rar and .zip"
+  },
+  {
+   "match": "^Adobe Acrobat|^Adobe Reader",
+   "name": "Adobe Acrobat Reader",
+   "status": "alternative",
+   "sthira": "Okular (preinstalled): read, sign and fill PDFs"
+  },
+  {
+   "match": "^Foxit",
+   "name": "Foxit PDF",
+   "status": "alternative",
+   "sthira": "Okular (preinstalled)"
+  },
+  {
+   "match": "^Adobe Photoshop",
+   "name": "Adobe Photoshop",
+   "status": "alternative",
+   "sthira": "No Linux version. GIMP, Krita or Photopea (web)."
+  },
+  {
+   "match": "^Adobe Illustrator",
+   "name": "Adobe Illustrator",
+   "status": "alternative",
+   "sthira": "No Linux version. Inkscape."
+  },
+  {
+   "match": "^Adobe Premiere",
+   "name": "Adobe Premiere Pro",
+   "status": "alternative",
+   "sthira": "No Linux version. Kdenlive or DaVinci Resolve (Linux)."
+  },
+  {
+   "match": "^Adobe After Effects",
+   "name": "Adobe After Effects",
+   "status": "not_supported",
+   "sthira": "No Linux version. Natron or Blender for some uses."
+  },
+  {
+   "match": "^Adobe Creative Cloud",
+   "name": "Adobe Creative Cloud",
+   "status": "not_supported",
+   "sthira": "Not available on Linux"
+  },
+  {
+   "match": "^CorelDRAW",
+   "name": "CorelDRAW",
+   "status": "alternative",
+   "sthira": "Inkscape; CorelDRAW via Wine is unreliable"
+  },
+  {
+   "match": "^Autodesk AutoCAD|^AutoCAD",
+   "name": "AutoCAD",
+   "status": "not_supported",
+   "sthira": "No Linux version. FreeCAD or LibreCAD; keep Windows for AutoCAD."
+  },
+  {
+   "match": "^SketchUp",
+   "name": "SketchUp",
+   "status": "web",
+   "sthira": "SketchUp for Web"
+  },
+  {
+   "match": "^Blender",
+   "name": "Blender",
+   "status": "native",
+   "sthira": "Blender"
+  },
+  {
+   "match": "^GIMP",
+   "name": "GIMP",
+   "status": "native",
+   "sthira": "GIMP"
+  },
+  {
+   "match": "^Inkscape",
+   "name": "Inkscape",
+   "status": "native",
+   "sthira": "Inkscape"
+  },
+  {
+   "match": "^OBS Studio",
+   "name": "OBS Studio",
+   "status": "native",
+   "sthira": "OBS Studio"
+  },
+  {
+   "match": "^Audacity",
+   "name": "Audacity",
+   "status": "native",
+   "sthira": "Audacity"
+  },
+  {
+   "match": "^Canva",
+   "name": "Canva",
+   "status": "web",
+   "sthira": "Canva on the web"
+  },
+  {
+   "match": "^Figma",
+   "name": "Figma",
+   "status": "web",
+   "sthira": "Figma on the web"
+  },
+  {
+   "match": "^Power BI Desktop|^Microsoft Power BI",
+   "name": "Power BI Desktop",
+   "status": "not_supported",
+   "sthira": "Not available. Power BI on the web (view and light editing)."
+  },
+  {
+   "match": "^Tally|TallyPrime|Tally\\.ERP",
+   "name": "TallyPrime",
+   "status": "wine",
+   "sthira": "Officially Windows-only. Runs with the Sthira Wine profile (India pack) or as remote Tally on a Windows server. Test your company data first."
+  },
+  {
+   "match": "^BUSY",
+   "name": "Busy Accounting",
+   "status": "untested",
+   "sthira": "Windows-only. Not yet tested with Wine; use remote access to a Windows PC."
+  },
+  {
+   "match": "^Marg",
+   "name": "Marg ERP",
+   "status": "untested",
+   "sthira": "Windows-only. Not yet tested with Wine; use remote access to a Windows PC."
+  },
+  {
+   "match": "^Vyapar",
+   "name": "Vyapar",
+   "status": "untested",
+   "sthira": "Windows desktop app; check Vyapar's web or mobile option"
+  },
+  {
+   "match": "^QuickBooks",
+   "name": "QuickBooks Desktop",
+   "status": "web",
+   "sthira": "QuickBooks Online"
+  },
+  {
+   "match": "^Zoho",
+   "name": "Zoho apps",
+   "status": "web",
+   "sthira": "Zoho on the web"
+  },
+  {
+   "match": "GST Offline|GSTR.*Offline|Returns Offline Tool",
+   "name": "GST Offline Tool",
+   "status": "not_supported",
+   "sthira": "Windows and Excel only. File returns on the GST portal online."
+  },
+  {
+   "match": "^emSigner",
+   "name": "emSigner (GST DSC signer)",
+   "status": "untested",
+   "sthira": "Windows installer only in GST docs. Test GST DSC login on Linux before switching."
+  },
+  {
+   "match": "^emBridge",
+   "name": "emBridge (Income Tax signer)",
+   "status": "native",
+   "sthira": "Linux build available from eMudhra"
+  },
+  {
+   "match": "NICDSign|DSC ?Signer",
+   "name": "DSC Signer",
+   "status": "native",
+   "sthira": "Linux build available"
+  },
+  {
+   "match": "^ePass2003|^Feitian",
+   "name": "ePass2003 token software",
+   "status": "native",
+   "sthira": "OpenSC, set up by the India pack"
+  },
+  {
+   "match": "^Java|^Oracle Java|Java\\(TM\\)",
+   "name": "Java",
+   "status": "native",
+   "sthira": "OpenJDK built in"
+  },
+  {
+   "match": "Quick Heal|K7|Kaspersky|Norton|McAfee|Avast|AVG|ESET|Bitdefender|Malwarebytes|Seqrite|Net Protector",
+   "name": "Antivirus",
+   "status": "alternative",
+   "sthira": "Not needed: signed apps, sandboxing, firewall and read-only system. ClamAV available."
+  },
+  {
+   "match": "^Steam$",
+   "name": "Steam",
+   "status": "native",
+   "sthira": "Steam for Linux with Proton"
+  },
+  {
+   "match": "^Epic Games Launcher",
+   "name": "Epic Games Launcher",
+   "status": "alternative",
+   "sthira": "Heroic Games Launcher (many Epic games run; Fortnite does not)"
+  },
+  {
+   "match": "^VALORANT|^Riot Vanguard|^Riot Client",
+   "name": "Valorant / Riot Vanguard",
+   "status": "not_supported",
+   "sthira": "Blocked by kernel anti-cheat. Keep Windows alongside."
+  },
+  {
+   "match": "^Fortnite",
+   "name": "Fortnite",
+   "status": "not_supported",
+   "sthira": "Blocked by its anti-cheat"
+  },
+  {
+   "match": "Call of Duty|Warzone",
+   "name": "Call of Duty / Warzone",
+   "status": "not_supported",
+   "sthira": "Blocked by its anti-cheat"
+  },
+  {
+   "match": "PUBG|BATTLEGROUNDS",
+   "name": "PUBG: Battlegrounds",
+   "status": "not_supported",
+   "sthira": "Not supported on Linux"
+  },
+  {
+   "match": "^Minecraft",
+   "name": "Minecraft",
+   "status": "native",
+   "sthira": "Minecraft Java Edition for Linux"
+  },
+  {
+   "match": "^Microsoft To ?Do",
+   "name": "Microsoft To Do",
+   "status": "web",
+   "sthira": "To Do on the web"
+  },
+  {
+   "match": "^Netflix",
+   "name": "Netflix",
+   "status": "web",
+   "sthira": "Netflix in the browser"
+  },
+  {
+   "match": "^Microsoft Defender|^Windows Defender",
+   "name": "Windows Defender",
+   "status": "alternative",
+   "sthira": "Built-in Sthira protection"
+  },
+  {
+   "match": "^Bluestacks|^BlueStacks",
+   "name": "BlueStacks",
+   "status": "alternative",
+   "sthira": "Waydroid (Android apps), limited"
+  },
+  {
+   "match": "^UltraViewer",
+   "name": "UltraViewer",
+   "status": "alternative",
+   "sthira": "AnyDesk or RustDesk"
+  },
+  {
+   "match": "^Thunderbird",
+   "name": "Thunderbird",
+   "status": "native",
+   "sthira": "Thunderbird"
+  },
+  {
+   "match": "^LibreOffice",
+   "name": "LibreOffice",
+   "status": "native",
+   "sthira": "Preinstalled"
+  },
+  {
+   "match": "^ONLYOFFICE",
+   "name": "ONLYOFFICE",
+   "status": "native",
+   "sthira": "ONLYOFFICE for Linux"
+  },
+  {
+   "match": "^WPS Office",
+   "name": "WPS Office",
+   "status": "native",
+   "sthira": "WPS Office for Linux"
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sthira OS compatibility report</title>
+<style>
+:root{--bg:#0B0E13;--card:#121722;--line:#2A3345;--text:#E8ECF3;--mut:#A9B3C7;--teal:#16B3A3;--teal2:#5FD4C7;--ok:#30A46C;--warn:#F08A3C;--bad:#E5484D;--unk:#7A849A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:32px 24px 64px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+h1{font-size:28px;margin:0;letter-spacing:-.01em}
+h2{font-size:19px;margin:0}
+.badge{font:600 12px ui-monospace,Consolas,monospace;letter-spacing:.06em;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--teal2)}
+.mut{color:var(--mut)}
+.hero{display:flex;gap:28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 28px;margin-top:22px;flex-wrap:wrap}
+.ring{width:118px;height:118px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+.ring>div{width:94px;height:94px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:30px;font-weight:700}
+.verdict{font-size:24px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px}
+.kv{background:#0E131C;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kv b{display:block;font-size:12px;color:var(--mut);font-weight:500}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:18px;overflow:hidden}
+section>.h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:10px 18px;border-top:1px solid #1F2737;vertical-align:top}
+th{font-size:12px;color:var(--mut);font-weight:600;border-top:none;background:#0E131C}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.ids{font:12px ui-monospace,Consolas,monospace;color:var(--unk)}
+.note{color:var(--mut);font-size:13px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:13px;font-weight:600;padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer}
+button[aria-pressed=true]{background:var(--teal);color:#0B0E13;border-color:var(--teal)}
+ul{margin:0;padding:6px 18px 14px 36px}li{margin:6px 0}
+.steps li{margin:10px 0}
+footer{margin-top:22px;font-size:12px;color:var(--unk)}
+.empty{padding:14px 18px;color:var(--mut)}
+@media print{body{background:#fff;color:#111}section,.hero,.kv{background:#fff;border-color:#ccc}.mut,.note,th{color:#444}th{background:#f3f3f3}.tools{display:none}.ring>div{background:#fff}}
+@media (max-width:700px){td,th{padding:8px 10px}.hide-sm{display:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script id="sthira-data" type="application/json">__STHIRA_DATA__</script>
+<script id="sthira-hw" type="application/json">__STHIRA_HW__</script>
+<script id="sthira-apps" type="application/json">__STHIRA_APPS__</script>
+<script>
+(function(){
+const D=JSON.parse(document.getElementById('sthira-data').textContent);
+const HW=JSON.parse(document.getElementById('sthira-hw').textContent).rules;
+const AP=JSON.parse(document.getElementById('sthira-apps').textContent).apps;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST={works:['Works','var(--ok)'],works_with_pack:['Works with driver pack','var(--ok)'],limited:['Limited, test live','var(--warn)'],not_supported:['Not supported','var(--bad)'],unknown:['Unknown, test live','var(--unk)'],
+ native:['Native app','var(--ok)'],alternative:['Alternative','var(--teal2)'],web:['Web app','var(--teal2)'],wine:['Via Wine','var(--warn)'],untested:['Untested','var(--warn)'],
+ pass:['OK','var(--ok)'],warn:['Check','var(--warn)'],fail:['Problem','var(--bad)'],info:['Info','var(--unk)'],tested_ok:['Works (tested)','var(--ok)'],tested_fail:['Not working (tested)','var(--bad)']};
+const chip=s=>{const v=ST[s]||[s,'var(--unk)'];return `<span class="chip" style="color:${v[1]}"><span class="dot" style="background:${v[1]}"></span>${esc(v[0])}</span>`};
+const CAT={display:'Graphics',wifi:'Wi-Fi',ethernet:'Ethernet',audio:'Audio',camera:'Camera',bluetooth:'Bluetooth',biometric:'Fingerprint / biometric',storage:'Storage',smartcard:'Smart card / DSC',printer:'Printers',usbctl:'USB / Thunderbolt',other:'Other'};
+const W={display:3,wifi:3,storage:3,audio:2,ethernet:1,camera:1,bluetooth:1,printer:1,smartcard:1,biometric:.5,usbctl:.5,other:.5};
+const SV={works:1,works_with_pack:.9,limited:.55,unknown:.7,not_supported:0,tested_ok:1,tested_fail:0};
+
+function matchHw(d){
+ for(const r of HW){
+  if(r.bus!=='any'&&r.bus!==d.bus) continue;
+  if(r.vendor&&r.vendor!==(d.vendor||'').toLowerCase()) continue;
+  if(r.devices&&!r.devices.includes((d.device||'').toLowerCase())) continue;
+  if(r.category&&r.category!=='*'&&r.category!==d.category) continue;
+  if(r.name&&!(new RegExp(r.name,'i')).test(d.name||'')) continue;
+  return r;
+ }
+ return null;
+}
+const hw=[];
+for(const d of (D.devices||[])){
+ const r=matchHw(d);
+ if(r&&r.status==='skip') continue;
+ if(!r&&d.category==='other') continue;
+ const o={cat:d.category,name:d.name,ids:d.vendor?(d.vendor+':'+(d.device||'')):'',status:r?r.status:'unknown',title:r&&r.title||CAT[d.category]||'Device',driver:(d.observed&&d.observed.driver)||(r&&r.driver)||'',note:r?r.note:'Not in the database. Test it in live mode.'};
+ if(d.observed){
+  if(d.observed.working===true){o.status='tested_ok';o.note=(d.observed.detail||'Driver loaded and device active in live mode.')}
+  else if(d.observed.working===false){o.status='tested_fail';o.note=(d.observed.detail||'No working driver in live mode.')+(r&&r.note?' '+r.note:'')}
+ }
+ if(r&&r.name&&d.category!=='printer'&&/Aadhaar|DSC/.test(r.title)) o.cat=r.title.includes('Aadhaar')?'biometric':'smartcard';
+ hw.push(o);
+}
+const seenApp=new Set();const apps=[];let unmatched=0;
+for(const n of (D.apps||[])){
+ const a=AP.find(a=>new RegExp(a.match,'i').test(n));
+ if(!a){unmatched++;continue}
+ if(seenApp.has(a.name)) continue; seenApp.add(a.name);
+ apps.push({win:n,name:a.name,status:a.status,sthira:a.sthira});
+}
+const AV={native:1,alternative:1,web:1,wine:.6,untested:.5,not_supported:0};
+let hs=0,hw8=0;hw.forEach(h=>{const w=W[h.cat]||.5;hs+=w*(SV[h.status]??.7);hw8+=w});
+const hwScore=hw8?hs/hw8:.8;
+const apScore=apps.length?apps.reduce((s,a)=>s+(AV[a.status]??.5),0)/apps.length:1;
+const sysC=(D.checks||[]).filter(c=>c.status!=='info');
+const syScore=sysC.length?sysC.reduce((s,c)=>s+({pass:1,warn:.6,fail:0}[c.status]??.6),0)/sysC.length:1;
+const score=Math.round(100*(.55*hwScore+.3*apScore+.15*syScore));
+const notes=[...hw.filter(h=>!['works','works_with_pack','tested_ok'].includes(h.status)),...apps.filter(a=>['wine','untested','not_supported'].includes(a.status))];
+const probs=notes.length+sysC.filter(c=>c.status!=='pass').length;
+let verdict,vc;
+if(score>=85&&!hw.some(h=>['not_supported','tested_fail'].includes(h.status)&&W[h.cat]>=2)){verdict=probs?`Ready for Sthira, with ${probs} note${probs>1?'s':''}`:'Ready for Sthira';vc='var(--ok)'}
+else if(score>=70){verdict=`Ready, with ${probs} note${probs>1?'s':''}`;vc='var(--teal2)'}
+else if(score>=50){verdict='Try live first, and keep Windows alongside';vc='var(--warn)'}
+else {verdict='Not recommended yet for this PC';vc='var(--bad)'}
+const m=D.machine||{};
+let onlyProblems=false;
+function render(){
+ const good=s=>['works','works_with_pack','tested_ok','native','alternative','web','pass','info'].includes(s);
+ const cats=[...new Set(hw.map(h=>h.cat))].sort((a,b)=>(W[b]||0)-(W[a]||0));
+ const hwRows=cats.map(c=>{const rows=hw.filter(h=>h.cat===c&&(!onlyProblems||!good(h.status)));if(!rows.length)return'';
+  return `<tr><th colspan="3">${esc(CAT[c]||c)}</th></tr>`+rows.map(h=>`<tr><td><b>${esc(h.title)}</b><div class="note">${esc(h.name)}</div><div class="ids">${esc(h.ids)}${h.driver?' · '+esc(h.driver):''}</div></td><td>${chip(h.status)}</td><td class="note">${esc(h.note)}</td></tr>`).join('')}).join('');
+ const apRows=apps.filter(a=>!onlyProblems||!good(a.status)).map(a=>`<tr><td><b>${esc(a.name)}</b><div class="note hide-sm">${esc(a.win)}</div></td><td>${chip(a.status)}</td><td class="note">${esc(a.sthira)}</td></tr>`).join('');
+ const ckRows=(D.checks||[]).filter(c=>!onlyProblems||!good(c.status)).map(c=>`<tr><td><b>${esc(c.title)}</b></td><td>${chip(c.status)}</td><td class="note">${esc(c.detail)}</td></tr>`).join('');
+ const live=D.tool==='live';
+ document.getElementById('app').innerHTML=`
+<header><svg width="40" height="40" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#121722"/><path d="M80 40a20 20 0 1 0-20 20 20 20 0 1 1-20 20" fill="none" stroke="#16B3A3" stroke-width="13" stroke-linecap="round"/></svg>
+<div style="flex:1"><h1>Sthira OS compatibility report</h1><div class="mut">${esc(m.manufacturer||'')} ${esc(m.model||'')} · ${esc(D.generated||'')}</div></div>
+<span class="badge">${live?'LIVE TEST · OBSERVED':'WINDOWS SCAN · PREDICTION'}</span></header>
+<div class="hero"><div class="ring" style="background:conic-gradient(${vc} ${score*3.6}deg,#1F2737 0)"><div>${score}%</div></div>
+<div style="flex:1;min-width:260px"><div class="verdict" style="color:${vc}">${esc(verdict)}</div>
+<div class="mut">${live?'Results come from drivers actually running on this PC from the USB stick.':'Results are predicted from the device IDs Windows reports. Boot the USB stick in live mode to confirm them on this PC.'}</div>
+<div class="grid">
+<div class="kv"><b>Processor</b>${esc(m.cpu||'?')}</div><div class="kv"><b>Memory</b>${esc(m.ram_gb!=null?m.ram_gb+' GB':'?')}</div>
+<div class="kv"><b>Storage</b>${esc((m.disks||[]).map(d=>d.size_gb+' GB '+(d.type||'')).join(', ')||'?')}</div><div class="kv"><b>Current system</b>${esc(m.os||'?')}</div>
+</div></div></div>
+<div class="tools" style="margin-top:16px"><button aria-pressed="${onlyProblems}" id="tg">Show only items to check</button><button onclick="window.print()">Print or save as PDF</button></div>
+<section><div class="h"><h2>Hardware</h2><span class="mut">${hw.length} devices checked</span></div>${hwRows?`<table><tr><th>Device</th><th>Result</th><th class="hide-sm">Details</th></tr>${hwRows}</table>`:'<div class="empty">Nothing to show.</div>'}</section>
+${D.tool==='windows'||apps.length?`<section><div class="h"><h2>Your apps</h2><span class="mut">${apps.length} matched · ${unmatched} other programs not in the database</span></div>${apRows?`<table><tr><th>App</th><th>Result</th><th class="hide-sm">On Sthira</th></tr>${apRows}</table>`:'<div class="empty">Nothing to show.</div>'}</section>`:''}
+<section><div class="h"><h2>System checks</h2></div>${ckRows?`<table>${ckRows}</table>`:'<div class="empty">Nothing to show.</div>'}</section>
+${(D.data||[]).length?`<section><div class="h"><h2>What comes with you</h2><span class="mut">files the installer can import</span></div><table>${D.data.map(x=>`<tr><td>${esc(x.k)}</td><td class="note">${esc(x.v)}</td></tr>`).join('')}</table></section>`:''}
+<section><div class="h"><h2>Next steps</h2></div><ol class="steps">${(live?[
+ 'Items marked "Works (tested)" are confirmed on this PC.',
+ 'For anything marked Not working, keep Windows alongside or use the suggested alternative.',
+ 'Save this report and share it with your Sthira support partner before installing on many PCs.']:[
+ 'Restart this PC and boot from the Sthira USB stick (usually F12, F9, Esc or F2 at power-on).',
+ 'Choose "Try without installing", then run the live check from the SthiraCheck folder. Nothing on the disk changes.',
+ 'If BitLocker is on, save your BitLocker recovery key before changing any BIOS setting.',
+ 'Install alongside Windows first. Remove Windows only after a few weeks of normal work.']).map(s=>`<li>${esc(s)}</li>`).join('')}</ol></section>
+<footer>Sthira compatibility kit ${esc(D.kit_version||'')} · rules ${esc(D.rules_version||'')} · This report was created on this PC and was not uploaded anywhere. Predictions are based on upstream Linux driver support and can be wrong for a specific model; the live test is the final answer.</footer>`;
+ document.getElementById('tg').onclick=()=>{onlyProblems=!onlyProblems;render()};
+}
+render();
+})();
+</script>
+</body>
+</html>

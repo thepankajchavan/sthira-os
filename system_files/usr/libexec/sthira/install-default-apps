@@ -1,0 +1,9 @@
+#!/bin/bash
+# Installs the Sthira default apps from Flathub once, then never again.
+set -euo pipefail
+LIST=/usr/share/sthira/default-apps.list
+flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+mapfile -t APPS < <(grep -vE '^\s*(#|$)' "$LIST")
+flatpak install --system --noninteractive --or-update flathub "${APPS[@]}"
+mkdir -p /var/lib/sthira
+touch /var/lib/sthira/default-apps-v1.done
