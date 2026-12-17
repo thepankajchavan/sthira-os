@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Sthira first-login setup
+Exec=/usr/libexec/sthira/first-login
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-autostart-phase=2

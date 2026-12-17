@@ -1,0 +1,10 @@
+# Flatpak apps installed system-wide on first boot (one ID per line).
+# The "Switch Kit": what a Windows user needs on day one.
+org.mozilla.firefox
+org.libreoffice.LibreOffice
+org.videolan.VLC
+org.kde.okular
+org.kde.gwenview
+org.kde.kcalc
+com.github.tchx84.Flatseal
+com.usebottles.bottles

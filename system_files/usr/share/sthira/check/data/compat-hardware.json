@@ -1,0 +1,360 @@
+{
+ "version": "2026.12.1",
+ "about": "Sthira OS hardware rules. First matching rule wins. vendor/devices are lowercase hex IDs. category is decided by the scanner (display, wifi, ethernet, audio, camera, bluetooth, biometric, storage, smartcard, printer, usbctl, other). Statuses: works, works_with_pack, limited, not_supported, unknown. These are predictions from upstream Linux driver support; the live-USB test confirms them on the real PC.",
+ "rules": [
+  {
+   "bus": "any",
+   "vendor": "1af4",
+   "status": "works",
+   "title": "Virtual hardware (VirtIO)",
+   "driver": "virtio",
+   "note": "Virtual machine device; fully supported."
+  },
+  {
+   "bus": "pci",
+   "vendor": "15ad",
+   "status": "works",
+   "title": "VMware virtual hardware",
+   "driver": "vmw",
+   "note": "Virtual machine device; supported."
+  },
+  {
+   "bus": "pci",
+   "vendor": "80ee",
+   "status": "works",
+   "title": "VirtualBox virtual hardware",
+   "driver": "vboxvideo",
+   "note": "Virtual machine device; supported."
+  },
+  {
+   "bus": "pci",
+   "vendor": "8086",
+   "devices": [
+    "9a19",
+    "9a39",
+    "465d",
+    "462e",
+    "a75d",
+    "7d19",
+    "645d",
+    "a71d"
+   ],
+   "status": "limited",
+   "title": "Intel IPU6/IPU7 MIPI camera",
+   "driver": "intel-ipu6 + libcamera",
+   "note": "Laptop MIPI cameras need the IPU6 stack. Works on many 2023+ models, not all. Test it in live mode; a USB webcam always works."
+  },
+  {
+   "bus": "pci",
+   "vendor": "8086",
+   "devices": [
+    "9a0b",
+    "467f",
+    "a77f",
+    "7d0b",
+    "ad0b",
+    "09ab"
+   ],
+   "status": "limited",
+   "title": "Intel VMD / RST storage mode",
+   "driver": "vmd",
+   "note": "Usually works. If the disk is not visible in live mode, set storage mode to AHCI in the BIOS (turn off BitLocker first)."
+  },
+  {
+   "bus": "pci",
+   "vendor": "14e4",
+   "category": "wifi",
+   "status": "works_with_pack",
+   "title": "Broadcom Wi-Fi",
+   "driver": "broadcom-wl (proprietary)",
+   "note": "Needs the proprietary Broadcom driver from the Sthira driver pack. Some older chips work with the open b43/brcmfmac drivers."
+  },
+  {
+   "bus": "pci",
+   "vendor": "10de",
+   "category": "display",
+   "status": "works_with_pack",
+   "title": "NVIDIA graphics",
+   "driver": "nvidia (driver pack) / nouveau",
+   "note": "Display works out of the box with the open driver. For full speed, games and CUDA, Sthira installs the NVIDIA driver from the driver pack."
+  },
+  {
+   "bus": "pci",
+   "vendor": "8086",
+   "category": "display",
+   "status": "works",
+   "title": "Intel graphics",
+   "driver": "i915 / xe",
+   "note": "Open driver in the kernel; Vulkan and video decoding supported."
+  },
+  {
+   "bus": "pci",
+   "vendor": "1002",
+   "category": "display",
+   "status": "works",
+   "title": "AMD graphics",
+   "driver": "amdgpu",
+   "note": "Open driver in the kernel; excellent support."
+  },
+  {
+   "bus": "pci",
+   "vendor": "8086",
+   "category": "wifi",
+   "status": "works",
+   "title": "Intel Wi-Fi",
+   "driver": "iwlwifi",
+   "note": "Best-supported Wi-Fi on Linux. Firmware is included."
+  },
+  {
+   "bus": "pci",
+   "vendor": "10ec",
+   "category": "wifi",
+   "status": "works",
+   "title": "Realtek Wi-Fi",
+   "driver": "rtw88 / rtw89",
+   "note": "In-kernel driver on current kernels. Confirm signal and speed in live mode."
+  },
+  {
+   "bus": "pci",
+   "vendor": "14c3",
+   "category": "wifi",
+   "status": "works",
+   "title": "MediaTek Wi-Fi",
+   "driver": "mt7921e / mt7925e",
+   "note": "In-kernel driver."
+  },
+  {
+   "bus": "pci",
+   "vendor": "168c",
+   "category": "wifi",
+   "status": "works",
+   "title": "Qualcomm Atheros Wi-Fi",
+   "driver": "ath9k / ath10k",
+   "note": "In-kernel driver."
+  },
+  {
+   "bus": "pci",
+   "vendor": "17cb",
+   "category": "wifi",
+   "status": "works",
+   "title": "Qualcomm Wi-Fi 6/7",
+   "driver": "ath11k / ath12k",
+   "note": "In-kernel driver; Wi-Fi 7 cards need a recent kernel, which Sthira ships."
+  },
+  {
+   "bus": "pci",
+   "category": "wifi",
+   "status": "unknown",
+   "title": "Wi-Fi adapter",
+   "note": "Not in the database. Test it in live mode."
+  },
+  {
+   "bus": "pci",
+   "category": "ethernet",
+   "status": "works",
+   "title": "Ethernet",
+   "driver": "e1000e / igc / r8169 / tg3",
+   "note": "Wired network works on almost every PC."
+  },
+  {
+   "bus": "pci",
+   "vendor": "10ec",
+   "devices": [
+    "522a",
+    "525a",
+    "5227",
+    "5229",
+    "5249",
+    "5260",
+    "5287",
+    "5261"
+   ],
+   "status": "works",
+   "title": "Realtek card reader",
+   "driver": "rtsx_pci",
+   "note": "SD card reader supported."
+  },
+  {
+   "bus": "any",
+   "category": "audio",
+   "status": "works",
+   "title": "Audio",
+   "driver": "snd_hda_intel / SOF",
+   "note": "Speakers, headphones and microphones work on almost all PCs. Some newest laptops need SOF firmware, which is included."
+  },
+  {
+   "bus": "pci",
+   "category": "storage",
+   "status": "works",
+   "title": "Storage controller",
+   "driver": "nvme / ahci",
+   "note": "NVMe and SATA drives supported."
+  },
+  {
+   "bus": "pci",
+   "category": "usbctl",
+   "status": "works",
+   "title": "USB / Thunderbolt controller",
+   "driver": "xhci / thunderbolt",
+   "note": ""
+  },
+  {
+   "bus": "usb",
+   "vendor": "27c6",
+   "category": "biometric",
+   "status": "not_supported",
+   "title": "Goodix fingerprint reader",
+   "driver": "libfprint (few models)",
+   "note": "Most laptop Goodix readers have no open driver yet. Use a password or a USB security key."
+  },
+  {
+   "bus": "usb",
+   "vendor": "06cb",
+   "category": "biometric",
+   "status": "limited",
+   "title": "Synaptics fingerprint reader",
+   "driver": "libfprint",
+   "note": "Many Synaptics readers work; some need vendor firmware. Test with fingerprint enrolment in live mode."
+  },
+  {
+   "bus": "usb",
+   "vendor": "138a",
+   "category": "biometric",
+   "status": "limited",
+   "title": "Validity fingerprint reader",
+   "driver": "libfprint / python-validity",
+   "note": "Some models work. Test in live mode."
+  },
+  {
+   "bus": "usb",
+   "vendor": "04f3",
+   "category": "biometric",
+   "status": "limited",
+   "title": "Elan fingerprint reader",
+   "driver": "libfprint",
+   "note": "Some models work. Test in live mode."
+  },
+  {
+   "bus": "usb",
+   "vendor": "10a5",
+   "category": "biometric",
+   "status": "limited",
+   "title": "FPC fingerprint reader",
+   "driver": "libfprint",
+   "note": "Some models work. Test in live mode."
+  },
+  {
+   "bus": "any",
+   "name": "MFS ?1[01]0|Mantra|Morpho|MSO ?1300|IDEMIA|Startek|FM220|SecuGen|Precision PB|Evolute|Tatvik|Aratek|Cogent",
+   "category": "*",
+   "status": "limited",
+   "title": "Aadhaar biometric device",
+   "driver": "vendor RD service",
+   "note": "UIDAI lists Linux RD services only for some models (for example Mantra MFS110, Startek FM220UL1). Ask the vendor for the Linux RD service before switching an Aadhaar counter."
+  },
+  {
+   "bus": "any",
+   "category": "biometric",
+   "status": "limited",
+   "title": "Fingerprint reader",
+   "driver": "libfprint",
+   "note": "Not in the database. Test in live mode."
+  },
+  {
+   "bus": "any",
+   "name": "ePass ?2003|Feitian",
+   "category": "*",
+   "status": "works_with_pack",
+   "title": "ePass2003 DSC token",
+   "driver": "OpenSC (PKCS#11)",
+   "note": "Supported by the open-source OpenSC driver. The India pack sets it up for the browser and the Income Tax signer (emBridge)."
+  },
+  {
+   "bus": "any",
+   "name": "ProxKey|mToken|HyperPKI|Watchdata|SafeNet|eToken|Longmai|Trust ?Key",
+   "category": "*",
+   "status": "limited",
+   "title": "DSC token",
+   "driver": "vendor PKCS#11",
+   "note": "Linux driver depends on the vendor. GST signing (emSigner) is Windows-focused; test signing on the portal before switching."
+  },
+  {
+   "bus": "any",
+   "category": "smartcard",
+   "status": "works",
+   "title": "Smart card reader",
+   "driver": "pcscd / CCID",
+   "note": "Standard CCID readers work."
+  },
+  {
+   "bus": "usb",
+   "category": "camera",
+   "status": "works",
+   "title": "USB webcam",
+   "driver": "uvcvideo",
+   "note": "Standard USB (UVC) webcams work."
+  },
+  {
+   "bus": "usb",
+   "category": "bluetooth",
+   "status": "works",
+   "title": "Bluetooth",
+   "driver": "btusb",
+   "note": "Firmware included for Intel, Realtek, MediaTek and Qualcomm."
+  },
+  {
+   "bus": "any",
+   "category": "bluetooth",
+   "status": "works",
+   "title": "Bluetooth",
+   "driver": "btusb",
+   "note": ""
+  },
+  {
+   "bus": "any",
+   "category": "camera",
+   "status": "unknown",
+   "title": "Camera",
+   "note": "Not in the database. Test it in live mode."
+  },
+  {
+   "bus": "printer",
+   "name": "LBP ?2900|LBP ?3000|LBP ?2900B",
+   "status": "works_with_pack",
+   "title": "Canon CAPT laser printer",
+   "driver": "Canon CAPT / captdriver",
+   "note": "Driver included in the India pack."
+  },
+  {
+   "bus": "printer",
+   "name": "Microsoft|OneNote|Fax|XPS|PDF|AnyDesk|Send To|Snagit|Foxit|Adobe",
+   "status": "skip"
+  },
+  {
+   "bus": "printer",
+   "name": "HP|Hewlett|Epson|Brother|Canon|Samsung|Xerox|Kyocera|Ricoh|Lexmark|Pantum|TVS|Zebra|TSC|Konica|Sharp|Toshiba|Dell",
+   "status": "works",
+   "title": "Printer",
+   "driver": "CUPS (driverless IPP or vendor driver)",
+   "note": "Network and most USB printers print without extra drivers. Scanning works through SANE for most HP, Epson, Canon and Brother models."
+  },
+  {
+   "bus": "printer",
+   "status": "unknown",
+   "title": "Printer",
+   "note": "Not in the database. Print a test page in live mode."
+  },
+  {
+   "bus": "pci",
+   "category": "other",
+   "vendor": "8086",
+   "status": "skip"
+  },
+  {
+   "bus": "pci",
+   "category": "other",
+   "vendor": "1022",
+   "status": "skip"
+  }
+ ]
+}

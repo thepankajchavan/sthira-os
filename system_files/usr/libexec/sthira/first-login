@@ -1,0 +1,14 @@
+#!/bin/bash
+# Per-user Sthira look and feel, applied once at the first Plasma login.
+MARK="${XDG_CONFIG_HOME:-$HOME/.config}/sthira/first-login-v1.done"
+[ -e "$MARK" ] && exit 0
+sleep 6   # let plasmashell finish starting
+command -v plasma-apply-colorscheme >/dev/null && plasma-apply-colorscheme BreezeDark
+command -v kwriteconfig6 >/dev/null && {
+  kwriteconfig6 --file kdeglobals --group General --key AccentColor "22,179,163"
+  # Indian-language typing (InScript/phonetic via fcitx5 + m17n) on Wayland
+  kwriteconfig6 --file kwinrc --group Wayland --key InputMethod /usr/share/applications/org.fcitx.Fcitx5.desktop
+}
+command -v plasma-apply-wallpaperimage >/dev/null && \
+  plasma-apply-wallpaperimage /usr/share/wallpapers/Sthira/contents/images/3840x2160.png
+mkdir -p "$(dirname "$MARK")" && touch "$MARK"

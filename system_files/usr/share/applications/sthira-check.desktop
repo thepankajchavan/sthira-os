@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Sthira Compatibility Check
+Comment=Test which hardware works on this PC and save a report
+Exec=konsole --hold -e python3 /usr/share/sthira/check/live/sthira-check.py -i
+Icon=sthira
+Terminal=false
+Categories=System;Settings;
+Keywords=hardware;compatibility;drivers;report;
