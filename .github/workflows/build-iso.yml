@@ -41,6 +41,9 @@ jobs:
             --build-arg BASE_IMAGE="$IMAGE" \
             -t localhost/sthira-live:latest -f live/Containerfile live
 
+      - name: Prepare output folder
+        run: mkdir -p output
+
       - name: Build the ISO
         id: iso
         uses: ublue-os/titanoboa@main
