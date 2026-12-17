@@ -33,3 +33,7 @@ grep -q '^VARIANT=' /usr/lib/os-release && sed -i 's/^VARIANT=.*/VARIANT="Deskto
 # 4. Services
 systemctl enable pcscd.socket            # DSC tokens and smart cards
 systemctl enable sthira-default-apps.service   # installs the Switch Kit apps on first boot
+
+# 5. Clean package-manager state so 'bootc container lint' stays clean
+dnf5 clean all
+rm -rf /var/lib/dnf /run/dnf
